@@ -1,0 +1,12 @@
+[package]
+name = "garuda-hello"
+version = "0.0.1"
+edition = "2021"
+license = "TBD"
+
+[dependencies]
+garuda_hello_common = { path = "../common" }
+
+[bin]
+name = "garuda-hello"
+path = "src/main.rs"

@@ -1,0 +1,17 @@
+[package]
+name = "garuda-hello-pam"
+version = "0.1.0"
+edition = "2021"
+description = "PAM module for Garuda Hello biometric authentication"
+
+[dependencies]
+garuda-hello-common = { path = "../common" }
+pam = "0.7"
+tokio = { version = "1.0", features = ["full"] }
+tracing = "0.1"
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "1.0"
+
+[lib]
+name = "pam_garuda_hello"
+crate-type = ["cdylib"]
