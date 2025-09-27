@@ -201,10 +201,23 @@ impl BiometricDevice {
         Ok(devices)
     }
     
-    fn is_fingerprint_device(vendor_id: u16, _product_id: u16) -> bool {
-        // Common fingerprint device vendor IDs
-        match vendor_id {
-            0x08ff | 0x138a | 0x147e | 0x1c7a | 0x27c6 => true, // AuthenTec, Validity, Upek, etc.
+    fn is_fingerprint_device(vendor_id: u16, product_id: u16) -> bool {
+        // Common fingerprint device vendor/product IDs
+        match (vendor_id, product_id) {
+            // ITE Tech fingerprint devices (common in power buttons)
+            (0x048d, 0x8910) => true,
+            // ELAN fingerprint devices
+            (0x04f3, _) if product_id >= 0x0c00 => true,
+            // AuthenTec devices
+            (0x08ff, _) => true,
+            // Validity/Synaptics devices
+            (0x138a, _) => true,
+            // Upek devices
+            (0x147e, _) => true,
+            // LighTuning devices
+            (0x1c7a, _) => true,
+            // Goodix devices
+            (0x27c6, _) => true,
             _ => false,
         }
     }
