@@ -7,6 +7,6 @@ license = "TBD"
 [dependencies]
 garuda_hello_common = { path = "../common" }
 
-[bin]
+[[bin]]
 name = "garuda-hello"
 path = "src/main.rs"

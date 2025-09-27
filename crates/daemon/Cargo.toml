@@ -6,3 +6,6 @@ license = "TBD"
 
 [dependencies]
 garuda_hello_common = { path = "../common" }
+tokio = { version = "1.0", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"

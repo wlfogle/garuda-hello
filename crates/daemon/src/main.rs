@@ -1,5 +1,4 @@
 use garuda_hello_common::{AuthConfig, BiometricDevice, Result};
-use std::env;
 use tokio::net::UnixListener;
 use tracing::{info, error};
 
@@ -44,9 +43,9 @@ async fn main() -> Result<()> {
 }
 
 async fn handle_client(
-    stream: tokio::net::UnixStream,
-    devices: Vec<BiometricDevice>,
-    config: AuthConfig,
+    _stream: tokio::net::UnixStream,
+    _devices: Vec<BiometricDevice>,
+    _config: AuthConfig,
 ) -> Result<()> {
     info!("New client connected");
     // TODO: Implement client message handling

@@ -4,5 +4,10 @@ version = "0.0.1"
 edition = "2021"
 license = "TBD"
 
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+thiserror = "1.0"
+tokio = { version = "1.0", features = ["full"] }
+
 [lib]
 path = "src/lib.rs"
