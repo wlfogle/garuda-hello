@@ -6,12 +6,11 @@ description = "PAM module for Garuda Hello biometric authentication"
 
 [dependencies]
 garuda_hello_common = { path = "../common" }
-pam = "0.7"
 tokio = { version = "1.0", features = ["full"] }
+serde_json = "1.0"
+libc = "0.2"
 tracing = "0.1"
 tracing-subscriber = "0.3"
-serde = { version = "1.0", features = ["derive"] }
-thiserror = "1.0"
 
 [lib]
 name = "pam_garuda_hello"
